@@ -27,12 +27,12 @@ export function Cta({ ctaLabel }: { ctaLabel: string }) {
         />
 
         <div className="relative mx-auto max-w-[760px]">
-          <h2 className="text-balance text-[clamp(20px,5vw,42px)] font-medium leading-[1.1] tracking-[-0.035em]">
+          <h2 className="text-balance text-[34px] font-medium leading-[1.08] tracking-[-0.03em] sm:text-[48px]">
             Ready to show your customers what you{" "}
             <span className="text-tang">do best?</span>
           </h2>
 
-          <p className="mx-auto mt-3 max-w-[30rem] text-[14px] leading-relaxed text-white/70 sm:text-[16px]">
+          <p className="mx-auto mt-4 max-w-[30rem] text-[17px] leading-relaxed text-white/70">
             Let’s build a website that helps people see your business in a whole
             new way.
           </p>
