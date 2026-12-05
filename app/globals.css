@@ -1,26 +1,81 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Ink & paper */
+  --color-ink: #0f1419;
+  --color-ink-2: #3d4651;
+  --color-ink-3: #6b7480;
+  --color-line: #e3e8ee;
+  --color-paper: #ffffff;
+  --color-cloud: #f3f7fa;
+
+  /* Sky — the Studify daylight */
+  --color-sky: #d7ecfa;
+  --color-sky-2: #a9d4f2;
+  --color-sky-3: #2f7fc1;
+
+  /* Binory tangerine — the one loud colour */
+  --color-tang: #f2541b;
+  --color-tang-2: #c8400f;
+  --color-tang-soft: #ffe6da;
+
+  /* Supporting playful tints (service tiles, process) */
+  --color-mint: #dcf2e1;
+  --color-grass: #2f8a3e;
+  --color-butter: #fff1c7;
+  --color-sun: #ffcf3f;
+  --color-lilac: #e7e4fb;
+  --color-peach: #fde3d8;
+
+  --radius-card: 1.5rem;
+  --radius-panel: 2rem;
 }
 
+/* Fonts: General Sans is loaded with a <link> in app/layout.tsx, Caveat via next/font. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: 'General Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-caveat), cursive;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes marquee-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-10px) rotate(var(--r, 0deg)); }
+}
+
+.marquee-up { animation: marquee-up 38s linear infinite; }
+.marquee-down { animation: marquee-up 38s linear infinite reverse; }
+.marquee-left { animation: marquee-left 46s linear infinite; }
+.marquee-right { animation: marquee-right 46s linear infinite; }
+.bob { animation: bob 6s ease-in-out infinite; }
+.marquee-pause:hover .marquee-up,
+.marquee-pause:hover .marquee-down,
+.marquee-pause:hover .marquee-left,
+.marquee-pause:hover .marquee-right { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-up, .marquee-down, .marquee-left, .marquee-right, .bob { animation: none; }
+  html { scroll-behavior: auto; }
 }
