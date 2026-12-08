@@ -14,8 +14,7 @@ export function Cta({ ctaLabel }: { ctaLabel: string }) {
 
   return (
     <section id="contact" className="px-3 pt-14 sm:px-5 sm:pt-24">
-      <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[1.5rem] bg-ink px-5 py-9 text-center text-white sm:rounded-[2rem] sm:px-10 sm:py-12">
-        {/* Warm glow from the top */}
+  <div className="relative mx-auto max-w-[1000px] overflow-hidden rounded-[1.5rem] bg-ink px-5 py-9 text-center text-white sm:rounded-[2rem] sm:px-10 sm:py-12">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_70%_at_50%_0%,rgba(242,84,27,0.38),transparent_70%)]"
@@ -27,12 +26,12 @@ export function Cta({ ctaLabel }: { ctaLabel: string }) {
         />
 
         <div className="relative mx-auto max-w-[760px]">
-          <h2 className="text-balance text-[34px] font-medium leading-[1.08] tracking-[-0.03em] sm:text-[48px]">
+          <h2 className="text-balance text-[24px] font-medium leading-[1.08] tracking-[-0.03em] sm:text-[34px]">
             Ready to show your customers what you{" "}
             <span className="text-tang">do best?</span>
           </h2>
 
-          <p className="mx-auto mt-4 max-w-[30rem] text-[17px] leading-relaxed text-white/70">
+          <p className="mx-auto mt-4 max-w-[30rem] text-[16px] leading-relaxed text-white/70">
             Let’s build a website that helps people see your business in a whole
             new way.
           </p>
@@ -43,20 +42,13 @@ export function Cta({ ctaLabel }: { ctaLabel: string }) {
               variant="light"
               size="lg"
               arrow
-              className="w-full justify-center transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] sm:w-auto sm:px-8"
+              className="w-full justify-center transition-transform duration-200  active:translate-y-0 active:scale-[0.98] sm:w-auto sm:px-8"
             >
               {ctaLabel}
             </ButtonLink>
           </div>
 
-          <ul className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[13px] text-white/65">
-            {PROMISES.map((p) => (
-              <li key={p} className="flex items-center gap-1.5">
-                <Check className="size-4 shrink-0 text-tang" strokeWidth={3} />
-                {p}
-              </li>
-            ))}
-          </ul>
+          
         </div>
       </div>
     </section>

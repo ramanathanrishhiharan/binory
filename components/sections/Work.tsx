@@ -47,7 +47,7 @@ export function Work({
     <section id="work" className="bg-cloud py-14 sm:py-24">
       <div className="mx-auto max-w-[1100px] px-4 sm:px-8">
         <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-start lg:gap-10 xl:grid-cols-[minmax(0,1fr)_30rem] xl:gap-12">
-          <h2 className="text-[30px] font-medium leading-[1.1] tracking-[-0.03em] sm:text-[40px] sm:leading-[1.08] lg:text-[38px] lg:leading-[1.05] xl:text-[46px]">
+          <h2 className="text-[30px] font-medium leading-[1.1] tracking-[-0.03em] sm:text-[40px] sm:leading-[1.08] lg:text-[38px] lg:leading-[1.05] xl:text-[36px]">
             When someone visits your website, what will they learn about{" "}
             <span className="text-tang">you?</span>
           </h2>

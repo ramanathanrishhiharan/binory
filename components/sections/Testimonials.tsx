@@ -15,7 +15,7 @@ export function Testimonials() {
         />
         <div className="relative mx-auto max-w-[1200px]">
           <div className="px-5 text-center sm:px-8">
-            <h2 className="text-[34px] font-medium leading-[1.08] tracking-[-0.03em] sm:text-[48px]">
+            <h2 className="text-[34px] font-medium leading-[1.08] tracking-[-0.03em] sm:text-[34px]">
               Don’t take our word for it.
             </h2>
             <p className="mx-auto mt-4 max-w-[30rem] text-[17px] leading-relaxed text-ink-2">

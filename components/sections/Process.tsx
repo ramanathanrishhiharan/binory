@@ -7,7 +7,7 @@ export function Process() {
       <div className="mx-auto max-w-[1100px]">
         {/* Pinned header: stays under the nav on every screen size */}
         <div className="sticky top-[72px] z-0 flex h-[160px] flex-col justify-end gap-2 bg-paper pb-4 pt-4 md:h-[166px] md:gap-3 md:pb-6">
-          <h2 className="text-[26px] font-medium leading-[1.1] tracking-[-0.03em] sm:text-[34px] md:text-[48px] md:leading-[1.08]">
+          <h2 className="text-[26px] font-medium leading-[1.1] tracking-[-0.03em] sm:text-[34px] md:text-[34px] md:leading-[1.08]">
             How we bring your website to life.
           </h2>
           <p className="max-w-[36rem] text-[14px] leading-snug text-ink-2 sm:text-[16px] sm:leading-relaxed">

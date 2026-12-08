@@ -39,7 +39,7 @@ export function Hero({
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, ease: EASE, delay: 0.04 }}
-                className="max-w-[14ch] text-[44px] font-medium leading-[0.98] tracking-[-0.035em] text-ink sm:text-[64px] lg:text-[76px]"
+                className="max-w-[140ch] text-[44px] font-medium leading-[0.98] tracking-[-0.035em] text-ink sm:text-[64px] lg:text-[56px]"
               >
                 {headline} <span className="text-tang">{highlight}</span>
               </motion.h1>
@@ -47,7 +47,7 @@ export function Hero({
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, ease: EASE, delay: 0.08 }}
-                className="mt-6 max-w-[34rem] text-[17px] leading-[1.55] text-ink-2 sm:text-[19px]"
+                className="mt-6 max-w-[140ch] text-[17px] leading-[1.55] text-ink-2 sm:text-[19px]"
               >
                 When someone asks about your business, you should have a link
                 you’re proud to send. We design and build websites where people

@@ -8,7 +8,7 @@ export function Statement() {
   return (
     <section className="px-5 py-16 sm:px-8 sm:py-24">
       <div className="mx-auto max-w-[1200px]">
-        <h2 className="max-w-[18ch] text-left text-[34px] font-medium leading-[1.12] tracking-[-0.03em] sm:mx-auto sm:text-center sm:text-[52px] lg:text-[64px]">
+        <h2 className="max-w-[18ch] text-left text-[34px] font-medium leading-[1.12] tracking-[-0.03em] sm:mx-auto sm:text-center sm:text-[34px] lg:text-[36px]">
           <span className="text-tang">Built</span> to look good. Engineered to{" "}
           <span className="text-tang">perform.</span>
         </h2>
