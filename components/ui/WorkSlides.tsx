@@ -480,7 +480,7 @@ export const ROW_A: SlideDef[] = [
 ];
 
 export const ROW_B: SlideDef[] = [
-  { id: "about-brillia", page: "Who are you?", site: "Brillia", url: "brillia.co/about", Page: AboutBrillia },
+  { id: "about-brillia", page: "Your values", site: "Brillia", url: "brillia.co/about", Page: AboutBrillia },
   { id: "home-stride", page: "Your product", site: "Stride", url: "stride.run", Page: HomeStride },
   { id: "services-clay", page: "Your services", site: "Kandy Clay", url: "kandyclay.com/services", Page: ServicesClay },
   { id: "pricing-lagoon", page: "Your pricing", site: "Lagoon Stays", url: "lagoonstays.lk/rates", Page: PricingLagoon },
