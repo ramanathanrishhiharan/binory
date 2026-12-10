@@ -14,10 +14,10 @@ export function Cta({ ctaLabel }: { ctaLabel: string }) {
 
   return (
     <section id="contact" className="px-3 pt-14 sm:px-5 sm:pt-24">
-  <div className="relative mx-auto max-w-[1000px] overflow-hidden rounded-[1.5rem] bg-ink px-5 py-9 text-center text-white sm:rounded-[2rem] sm:px-10 sm:py-12">
+      <div className="relative mx-auto max-w-[840px] overflow-hidden rounded-[1.5rem] bg-ink px-5 py-20 text-center text-white sm:rounded-[2rem] sm:px-10 sm:py-28">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_70%_at_50%_0%,rgba(242,84,27,0.38),transparent_70%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(242,84,27,0.38),transparent_75%)]"
         />
         {/* Fine dot grid that fades out toward the edges */}
         <div
@@ -31,7 +31,7 @@ export function Cta({ ctaLabel }: { ctaLabel: string }) {
             <span className="text-tang">do best?</span>
           </h2>
 
-          <p className="mx-auto mt-4 max-w-[30rem] text-[16px] leading-relaxed text-white/70">
+          <p className="mx-auto mt-4 max-w-[35rem] text-[16px] leading-relaxed text-white/70">
             Let’s build a website that helps people see your business in a whole
             new way.
           </p>
@@ -47,8 +47,6 @@ export function Cta({ ctaLabel }: { ctaLabel: string }) {
               {ctaLabel}
             </ButtonLink>
           </div>
-
-          
         </div>
       </div>
     </section>
