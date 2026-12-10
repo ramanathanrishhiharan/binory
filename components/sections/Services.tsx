@@ -81,9 +81,6 @@ export function Services() {
       <div className="mx-auto max-w-[1100px]">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="min-w-0">
-            <span className="inline-block rounded-full border border-ink/15 px-3 py-1 text-[11px] font-medium tracking-[0.06em] whitespace-nowrap text-ink-2 uppercase">
-              Our capabilities
-            </span>
             <h2 className="mt-3 max-w-[30ch] text-[34px] font-medium leading-[1.12] tracking-[-0.03em] lg:text-[36px]">
               What can we help you with?
             </h2>
@@ -110,7 +107,7 @@ export function Services() {
               <div className={cn('flex min-w-0 flex-col p-5 pb-0 sm:self-center sm:p-6', s.textX)}>
                 <span className={cn('text-[13px] font-medium tabular-nums', s.accent)}>{s.num} /</span>
                 <h3 className="mt-3 text-[18px] font-semibold tracking-tight">{s.title}</h3>
-                <p className="mt-1.5 max-w-[30rem] text-[14px] leading-snug text-ink-2">{s.body}</p>
+                <p className="mt-1.5 max-w-[30rem] text-[16px] leading-snug text-ink-2">{s.body}</p>
                 <ul className="flex flex-wrap gap-1.5 pt-4">
                   {s.tags.map((t) => (
                     <li
