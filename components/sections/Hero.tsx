@@ -25,13 +25,15 @@ export function Hero({
           className="pointer-events-none absolute inset-0"
           style={{
             background: `
-              radial-gradient(60% 50% at 85% 10%, rgba(255,255,255,0.45), transparent 70%),
+              linear-gradient(180deg, transparent 60%, #ffffff 96%),
+              radial-gradient(45% 55% at 8% 72%, rgba(255,214,186,0.65), transparent 70%),
+              radial-gradient(40% 50% at 92% 18%, rgba(196,190,255,0.55), transparent 70%),
+              radial-gradient(50% 45% at 50% 58%, rgba(255,255,255,0.6), transparent 70%),
               linear-gradient(180deg,
-                #8ec7f4 0%,
-                #a3d3f7 25%,
-                #bfe1fa 48%,
-                #dbeffd 68%,
-                #f2f9fe 84%,
+                #7dbcf2 0%,
+                #9fd0f7 30%,
+                #c9e6fb 58%,
+                #eef7fe 82%,
                 #ffffff 96%)
             `,
           }}
