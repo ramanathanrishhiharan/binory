@@ -1,113 +1,140 @@
-import { Check, ShieldCheck, Sparkles } from 'lucide-react'
+import Link from 'next/link'
 
 import { ButtonLink } from '@/components/ui/Button'
-import { MiniSite } from '@/components/ui/MiniSite'
-import { ServiceTile } from '@/components/ui/ServiceTile'
+import { AutomationMockup, DashboardMockup, StoreMockup, UptimeMockup } from '@/components/ui/ServiceMockups'
+import { cn } from '@/lib/utils'
+
+const SERVICES = [
+  {
+    id: 'web',
+    span: 'xl:col-span-7',
+    layout: 'xl:grid xl:grid-cols-[minmax(0,1fr)_auto] xl:gap-x-4',
+    textX: 'xl:self-start xl:pr-0',
+    mockX: 'xl:pt-0 xl:pr-5',
+    box: 'h-[216px] w-[252px] xl:h-[300px] xl:w-[350px]',
+    scale: 'scale-90 xl:scale-[1.25]',
+    num: '01',
+    href: '#contact', // point each card at its own page if you add one, e.g. '/services/web'
+    title: 'Websites & E‑Commerce',
+    body: 'High-performance digital flagship sites that turn visitors into loyal customers.',
+    tags: ['Custom E-commerce', 'Brand Sites', 'Interactive Portfolios'],
+    tone: 'bg-[#eef6f1] border-[#c9e2d4] hover:border-[#2f7a55]/40',
+    accent: 'text-[#2f7a55]',
+    Mockup: StoreMockup,
+  },
+  {
+    id: 'software',
+    span: 'xl:col-span-5',
+    layout: 'xl:flex xl:flex-col',
+    textX: 'xl:self-stretch xl:pb-3',
+    mockX: 'xl:self-center xl:justify-center xl:pt-0 xl:pr-0',
+    box: 'h-[216px] w-[252px]',
+    scale: 'scale-90',
+    num: '02',
+    href: '#contact',
+    title: 'Custom Software & Apps',
+    body: 'Tailored dashboards, portals, and internal tooling that scale your daily operations.',
+    tags: ['Internal Portals', 'Interactive Dashboards', 'Mobile Apps'],
+    tone: 'bg-[#eef3fb] border-[#c8d7ef] hover:border-[#3a62b0]/40',
+    accent: 'text-[#3a62b0]',
+    Mockup: DashboardMockup,
+  },
+  {
+    id: 'care',
+    span: 'xl:col-span-5',
+    layout: 'xl:flex xl:flex-col',
+    textX: 'xl:self-stretch xl:pb-3',
+    mockX: 'xl:self-center xl:justify-center xl:pt-0 xl:pr-0',
+    box: 'h-[216px] w-[252px]',
+    scale: 'scale-90',
+    num: '03',
+    href: '#contact',
+    title: 'Hosting & Website Care',
+    body: '24/7 uptime monitoring, fast security, and seamless optimization so you stay on.',
+    tags: ['99.98% SLA', 'Daily Backups', 'Tech Support'],
+    tone: 'bg-[#fbf5ea] border-[#ecdcbf] hover:border-[#a26a1c]/40',
+    accent: 'text-[#a26a1c]',
+    Mockup: UptimeMockup,
+  },
+  {
+    id: 'ai',
+    span: 'xl:col-span-7',
+    layout: 'xl:grid xl:grid-cols-[minmax(0,1fr)_auto] xl:gap-x-4',
+    textX: 'xl:self-start xl:pr-0',
+    mockX: 'xl:pt-0 xl:pr-5',
+    box: 'h-[216px] w-[252px] xl:h-[300px] xl:w-[350px]',
+    scale: 'scale-90 xl:scale-[1.25]',
+    num: '04',
+    href: '#contact',
+    title: 'AI & Automation',
+    body: 'Smart customer assistants and automated workflows that handle routine tasks.',
+    tags: ['AI Assistants', 'Automated Workflows', 'Integration'],
+    tone: 'bg-[#fbf0f1] border-[#efd0d5] hover:border-[#b04a5a]/40',
+    accent: 'text-[#b04a5a]',
+    Mockup: AutomationMockup,
+  },
+]
 
 export function Services() {
   return (
     <section id="services" className="bg-[#f5f5f7] px-5 py-12 sm:px-8 sm:py-16">
       <div className="mx-auto max-w-[1100px]">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <h2 className="max-w-[30ch] text-[30px] font-medium leading-[1.08] tracking-[-0.03em] sm:text-[34px]">
-            What can we help you with?
-          </h2>
+          <div className="min-w-0">
+            <span className="inline-block rounded-full border border-ink/15 px-3 py-1 text-[11px] font-medium tracking-[0.06em] whitespace-nowrap text-ink-2 uppercase">
+              Our capabilities
+            </span>
+            <h2 className="mt-3 max-w-[30ch] text-[34px] font-medium leading-[1.12] tracking-[-0.03em] lg:text-[36px]">
+              What can we help you with?
+            </h2>
+          </div>
           <ButtonLink href="#contact" arrow className="w-fit">
-            Visit services
+            Visit our services
           </ButtonLink>
         </div>
 
-        <div className="mt-8 grid gap-3 lg:grid-cols-12">
-          {/* Websites — the core offer, so it gets the widest tile */}
-          <ServiceTile
-            className="bg-mint lg:col-span-7"
-            title="Websites & E-commerce"
-            body="One site where people explore your services, see your work and get in touch — or buy straight from you."
-            tags={['Company websites', 'Landing pages', 'Online stores']}
-          >
-            <div className="relative mt-4 sm:h-[170px]">
-              <MiniSite kind="ceramics" className="relative w-full sm:absolute sm:left-0 sm:top-0 sm:w-[52%] sm:-rotate-2" />
-              <MiniSite kind="founder" className="absolute right-0 top-6 hidden w-[44%] rotate-2 sm:block" />
-            </div>
-          </ServiceTile>
+        {/* phones: stacked · 640–1279px: one card per row, text left / preview right · 1280px+: 7/5/5/7 bento */}
+        <div className="mt-8 grid grid-cols-1 gap-3 xl:grid-cols-12">
+          {SERVICES.map(({ Mockup, ...s }) => (
+            <Link
+              key={s.id}
+              href={s.href}
+              className={cn(
+                'group relative flex min-w-0 flex-col overflow-hidden rounded-[1.25rem] border transition-colors duration-200 ease-out',
+                'sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-x-6',
+                s.layout,
+                s.span,
+                s.tone,
+              )}
+            >
+              <div className={cn('flex min-w-0 flex-col p-5 pb-0 sm:self-center sm:p-6', s.textX)}>
+                <span className={cn('text-[13px] font-medium tabular-nums', s.accent)}>{s.num} /</span>
+                <h3 className="mt-3 text-[18px] font-semibold tracking-tight">{s.title}</h3>
+                <p className="mt-1.5 max-w-[30rem] text-[14px] leading-snug text-ink-2">{s.body}</p>
+                <ul className="flex flex-wrap gap-1.5 pt-4">
+                  {s.tags.map((t) => (
+                    <li
+                      key={t}
+                      className="rounded-full border border-ink/10 bg-white/70 px-2.5 py-0.5 text-[12px] font-medium whitespace-nowrap text-ink-2"
+                    >
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-          <ServiceTile
-            className="bg-sky lg:col-span-5"
-            title="Custom software & apps"
-            body="Tell us how your business works. We build dashboards, internal tools and apps that make everyday tasks easier."
-            tags={['Dashboards', 'Portals', 'Mobile apps']}
-          >
-            <div className="mt-4 rounded-xl bg-paper p-3 shadow-sm">
-              <div className="flex items-center justify-between">
-                <p className="text-[12px] text-ink-3">Monthly sales</p>
-                <span className="rounded-full bg-mint px-2 py-0.5 text-[11px] font-semibold text-grass">+18%</span>
-              </div>
-              <p className="mt-0.5 text-[20px] font-semibold tracking-tight">LKR 842k</p>
-              <div className="mt-2 flex h-12 items-end gap-1">
-                {[38, 52, 44, 60, 48, 70, 58, 66, 84, 100].map((h, i) => (
-                  <span
-                    key={i}
-                    className={`flex-1 rounded ${i === 9 ? 'bg-ink' : 'bg-sky-2'}`}
-                    style={{ height: `${h}%` }}
-                  />
-                ))}
-              </div>
-            </div>
-          </ServiceTile>
-
-          <ServiceTile
-            className="bg-butter lg:col-span-5"
-            title="Hosting & Website Care"
-            body="Once your website is live, we keep it fast, secure and up to date so you never have to think about it."
-            tags={['Hosting', 'Updates', 'Support']}
-          >
-            <div className="mt-4 rounded-xl bg-paper p-3 shadow-sm">
-              <div className="flex items-center justify-between text-[12px]">
-                <span className="font-medium text-ink">yourbusiness.lk</span>
-                <span className="text-ink-3">99.98% · 90 days</span>
-              </div>
-              <div className="mt-2 flex h-5 gap-[2px]">
-                {Array.from({ length: 36 }).map((_, i) => (
-                  <span key={i} className={`flex-1 rounded-[2px] ${i === 22 ? 'bg-sun' : 'bg-grass'}`} />
-                ))}
-              </div>
-              <p className="mt-2 flex items-center gap-1.5 text-[12px] text-ink-2">
-                <ShieldCheck className="size-3.5 text-grass" />
-                Security update installed · 2h ago
-              </p>
-            </div>
-          </ServiceTile>
-
-          <ServiceTile
-            className="bg-peach lg:col-span-7"
-            title="AI & Automation"
-            body="Give your team more time back by automating routine work, from answering common customer questions to processing data."
-            tags={['Customer assistants', 'Document processing', 'Workflows']}
-          >
-            <div className="mt-4 grid gap-2 sm:grid-cols-[1.4fr_1fr]">
-              <div className="rounded-xl bg-paper p-3 text-[12px] shadow-sm">
-                <p className="w-fit max-w-[90%] rounded-xl rounded-bl-md bg-cloud px-2.5 py-1.5 text-ink-2">
-                  Do you deliver to Kandy this weekend?
-                </p>
-                <p className="ml-auto mt-1.5 w-fit max-w-[90%] rounded-xl rounded-br-md bg-ink px-2.5 py-1.5 text-white">
-                  Yes — order by Friday 4pm and it arrives Saturday.
-                </p>
-                <p className="mt-1.5 flex items-center gap-1 text-[11px] text-ink-3">
-                  <Sparkles className="size-3 text-tang" /> Answered by your assistant
-                </p>
-              </div>
-              <div className="flex flex-col justify-between rounded-xl bg-paper p-3 shadow-sm">
-                <p className="text-[12px] text-ink-3">Enquiries handled this month</p>
-                <div>
-                  <p className="text-[26px] font-semibold leading-none tracking-tight">1,284</p>
-                  <p className="mt-1 flex items-center gap-1 text-[11px] text-grass">
-                    <Check className="size-3" strokeWidth={3} /> 0 left waiting
-                  </p>
+              {/* The preview always sits flush with the card's bottom edge, so there's never a gap under it */}
+              <div className={cn('flex justify-center pt-4 sm:self-end sm:justify-end sm:pt-6 sm:pr-6', s.mockX)}>
+                <div className={cn('relative shrink-0', s.box)}>
+                  <div className={cn('absolute top-0 left-0 origin-top-left', s.scale)}>
+                    <Mockup />
+                  </div>
                 </div>
               </div>
-            </div>
-          </ServiceTile>
+            </Link>
+          ))}
         </div>
+
       </div>
     </section>
   )
