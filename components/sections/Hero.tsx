@@ -20,24 +20,12 @@ export function Hero({
   return (
     <section id="top" className="-mt-[72px] w-full">
       <div className="relative overflow-hidden bg-white">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background: `
-              linear-gradient(180deg, transparent 60%, #ffffff 96%),
-              radial-gradient(45% 55% at 8% 72%, rgba(255,214,186,0.65), transparent 70%),
-              radial-gradient(40% 50% at 92% 18%, rgba(196,190,255,0.55), transparent 70%),
-              radial-gradient(50% 45% at 50% 58%, rgba(255,255,255,0.6), transparent 70%),
-              linear-gradient(180deg,
-                #7dbcf2 0%,
-                #9fd0f7 30%,
-                #c9e6fb 58%,
-                #eef7fe 82%,
-                #ffffff 96%)
-            `,
-          }}
-        />
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <div className="absolute inset-0 bg-sky [mask-image:radial-gradient(65%_85%_at_0%_75%,black,transparent_72%)]" />
+          <div className="absolute inset-0 bg-sky opacity-60 [mask-image:radial-gradient(40%_50%_at_15%_10%,black,transparent_70%)]" />
+          <div className="absolute inset-0 bg-tang opacity-30 [mask-image:radial-gradient(60%_75%_at_100%_75%,black,transparent_72%)]" />
+          <div className="absolute inset-x-0 bottom-0 h-1/5 bg-gradient-to-b from-transparent to-white" />
+        </div>
 
         <div className="relative mx-auto grid max-w-[1200px] items-center gap-10 lg:h-svh lg:min-h-[640px] lg:grid-cols-2 lg:grid-rows-[minmax(0,1fr)] lg:gap-16 lg:px-5 lg:pb-12 lg:pt-[120px]">
           {/* Copy */}
