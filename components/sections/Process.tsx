@@ -10,7 +10,7 @@ export function Process() {
           <h2 className="text-[26px] font-medium leading-[1.1] tracking-[-0.03em] sm:text-[34px] md:text-[34px] md:leading-[1.08]">
             How we bring your website to life.
           </h2>
-          <p className="max-w-[36rem] text-[14px] leading-snug text-ink-2 sm:text-[16px] sm:leading-relaxed">
+          <p className="max-w-[36rem] text-[16px] leading-snug text-ink-2 sm:text-[16px] sm:leading-relaxed">
             Four steps, about six weeks, one team. You see and sign off every
             stage before we move to the next.
           </p>
@@ -33,7 +33,7 @@ export function Process() {
                 <h3 className="mt-3 text-[22px] font-medium tracking-tight sm:mt-4 sm:text-[34px]">
                   {s.title}
                 </h3>
-                <p className="mt-2 max-w-[32rem] text-[14px] leading-relaxed text-ink-2 sm:mt-3 sm:text-[17px]">
+                <p className="mt-2 max-w-[32rem] text-[16px] leading-relaxed text-ink-2 sm:mt-3 sm:text-[17px]">
                   {s.body}
                 </p>
                 <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-paper/80 px-3.5 py-1.5 text-[13px] text-ink-2 sm:mt-5 sm:px-4 sm:py-2 sm:text-[14px]">
