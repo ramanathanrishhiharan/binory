@@ -10,10 +10,11 @@ import { Logo } from '@/components/ui/Logo'
 import { siteConfig } from '@/lib/site'
 
 const LINKS = [
-  { label: 'Services', href: '#services' },
-  { label: 'Process', href: '#process' },
-  { label: 'Work', href: '#work' },
-  { label: 'Stories', href: '#stories' },
+  { label: 'Home', href: '#services' },
+  { label: 'About', href: '#process' },
+  { label: 'Services', href: '#work' },
+  { label: 'Work', href: '#stories' },
+  { label: 'Blogs', href: '#blogs' },
 ]
 
 /** Link whose text rolls up on hover: the old text leaves, an identical copy rolls in from below. */
@@ -43,23 +44,24 @@ export function Nav({ ctaLabel, defaultOpen = false }: { ctaLabel: string; defau
   const [open, setOpen] = useState(defaultOpen)
   return (
     <header className="sticky top-0 z-50 px-3 sm:px-5">
-      <nav className="relative mx-auto flex h-[72px] max-w-[1200px] items-center justify-between rounded-b-[20px] bg-paper pl-4 pr-3 shadow-[0_1px_0_rgba(15,20,25,0.06),0_10px_28px_-14px_rgba(15,20,25,0.22)] ring-1 ring-ink/5 sm:pl-5">
-        <a href="#top" aria-label="Binory home">
-          <Logo />
-        </a>
+<nav className="relative mx-auto flex h-[65px] max-w-[1550px] items-center justify-between rounded-b-[20px] bg-paper pl-4 pr-3 sm:pr-6 shadow-[0_1px_0_rgba(15,20,25,0.06),0_10px_28px_-14px_rgba(15,20,25,0.22)] ring-1 ring-ink/5 sm:pl-5">        <div className="flex items-center gap-6">
+  <a href="#top" aria-label="Binory home">
+  <Logo />
+</a>
 
-        <ul className="hidden items-center gap-1 md:flex">
-          {LINKS.map((l) => (
-            <li key={l.href}>
-              <RollLink href={l.href}>{l.label}</RollLink>
-            </li>
-          ))}
-        </ul>
+<ul className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-4 md:flex">
+  {LINKS.map((l) => (
+    <li key={l.href}>
+      <RollLink href={l.href}>{l.label}</RollLink>
+    </li>
+  ))}
+</ul>
+</div>
 
         <div className="flex items-center gap-1.5">
-          <RollLink href="#contact" className="hidden whitespace-nowrap lg:inline-flex">
+          {/* <RollLink href="#contact" className="hidden whitespace-nowrap lg:inline-flex">
             {siteConfig.email}
-          </RollLink>
+          </RollLink> */}
           <ButtonLink href="#contact" size="sm" arrow className="hidden gap-1.5 sm:inline-flex">
             {ctaLabel}
           </ButtonLink>

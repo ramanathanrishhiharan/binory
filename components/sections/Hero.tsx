@@ -27,7 +27,7 @@ export function Hero({
           <div className="absolute inset-x-0 bottom-0 h-1/5 bg-gradient-to-b from-transparent to-white" />
         </div>
 
-        <div className="relative mx-auto grid max-w-[1200px] items-center gap-10 lg:h-svh lg:min-h-[640px] lg:grid-cols-2 lg:grid-rows-[minmax(0,1fr)] lg:gap-16 lg:px-5 lg:pb-12 lg:pt-[120px]">
+        <div className="relative mx-auto grid max-w-[1400px] items-center gap-10 lg:h-svh lg:min-h-[640px] lg:grid-cols-2 lg:grid-rows-[minmax(0,1fr)] lg:gap-16 lg:px-5 lg:pb-12 lg:pt-[120px]">
           {/* Copy */}
           <div className="px-5 pt-[120px] sm:px-10 sm:pt-[136px] lg:px-0 lg:pt-0">
             <div className="w-full max-w-[37rem]">
