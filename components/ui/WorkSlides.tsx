@@ -472,17 +472,17 @@ export type SlideDef = { id: string; page: string; site: string; url: string; Pa
 
 /** Each row shows all five kinds of page, in a different order, so neighbours never repeat. */
 export const ROW_A: SlideDef[] = [
-  { id: "home-lagoon", page: "Home page", site: "Lagoon Stays", url: "lagoonstays.lk", Page: HomeLagoon },
-  { id: "services-brillia", page: "Services page", site: "Brillia", url: "brillia.co/services", Page: ServicesBrillia },
-  { id: "pricing-pour", page: "Pricing page", site: "Pour House", url: "pourhouse.lk/beans", Page: PricingPour },
-  { id: "about-clay", page: "About page", site: "Kandy Clay", url: "kandyclay.com/studio", Page: AboutClay },
-  { id: "contact-rice", page: "Contact page", site: "Rice & Curry Co.", url: "riceandcurry.co/contact", Page: ContactRice },
+  { id: "home-lagoon", page: "Your business", site: "Lagoon Stays", url: "lagoonstays.lk", Page: HomeLagoon },
+  { id: "services-brillia", page: "Your services", site: "Brillia", url: "brillia.co/services", Page: ServicesBrillia },
+  { id: "pricing-pour", page: "Your pricing", site: "Pour House", url: "pourhouse.lk/beans", Page: PricingPour },
+  { id: "about-clay", page: "Who are you?", site: "Kandy Clay", url: "kandyclay.com/studio", Page: AboutClay },
+  { id: "contact-rice", page: "Your contact details", site: "Rice & Curry Co.", url: "riceandcurry.co/contact", Page: ContactRice },
 ];
 
 export const ROW_B: SlideDef[] = [
-  { id: "about-brillia", page: "About page", site: "Brillia", url: "brillia.co/about", Page: AboutBrillia },
-  { id: "home-stride", page: "Home page", site: "Stride", url: "stride.run", Page: HomeStride },
-  { id: "services-clay", page: "Services page", site: "Kandy Clay", url: "kandyclay.com/services", Page: ServicesClay },
-  { id: "pricing-lagoon", page: "Pricing page", site: "Lagoon Stays", url: "lagoonstays.lk/rates", Page: PricingLagoon },
-  { id: "contact-pour", page: "Contact page", site: "Pour House", url: "pourhouse.lk/visit", Page: ContactPour },
+  { id: "about-brillia", page: "Who are you?", site: "Brillia", url: "brillia.co/about", Page: AboutBrillia },
+  { id: "home-stride", page: "Your product", site: "Stride", url: "stride.run", Page: HomeStride },
+  { id: "services-clay", page: "Your services", site: "Kandy Clay", url: "kandyclay.com/services", Page: ServicesClay },
+  { id: "pricing-lagoon", page: "Your pricing", site: "Lagoon Stays", url: "lagoonstays.lk/rates", Page: PricingLagoon },
+  { id: "contact-pour", page: "Your contact details", site: "Pour House", url: "pourhouse.lk/visit", Page: ContactPour },
 ];
