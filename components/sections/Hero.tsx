@@ -1,11 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 
 import { ButtonLink } from "@/components/ui/Button";
 import { MiniSite } from "@/components/ui/MiniSite";
-import { Sticker } from "@/components/ui/Sticker";
 import { SITE_ORDER_A, SITE_ORDER_B, type SiteKind } from "@/lib/assets";
 
 const EASE = [0.23, 1, 0.32, 1] as const;
@@ -20,26 +18,34 @@ export function Hero({
   ctaLabel: string;
 }) {
   return (
-    <section id="top" className="px-3 pt-3 sm:px-5">
-      <div className="relative mx-auto max-w-[1700px] overflow-hidden rounded-[2rem] bg-sky">
-        <Image
-          src="/sky.png"
-          alt=""
-          fill
-          priority
-          sizes="(min-width: 1400px) 1400px, 100vw"
-          className="pointer-events-none object-cover object-bottom"
+    <section id="top" className="-mt-[72px] w-full">
+      <div className="relative overflow-hidden bg-white">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background: `
+              radial-gradient(60% 50% at 85% 10%, rgba(255,255,255,0.45), transparent 70%),
+              linear-gradient(180deg,
+                #8ec7f4 0%,
+                #a3d3f7 25%,
+                #bfe1fa 48%,
+                #dbeffd 68%,
+                #f2f9fe 84%,
+                #ffffff 96%)
+            `,
+          }}
         />
 
-        <div className="relative grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-6">
-          {/* Copy: centred between the left edge of the background and the start of the images */}
-          <div className="px-5 pt-12 sm:px-10 sm:pt-16 lg:flex lg:justify-center lg:px-10 lg:py-24">
+        <div className="relative mx-auto grid max-w-[1200px] items-center gap-10 lg:h-svh lg:min-h-[640px] lg:grid-cols-2 lg:grid-rows-[minmax(0,1fr)] lg:gap-16 lg:px-5 lg:pb-12 lg:pt-[120px]">
+          {/* Copy */}
+          <div className="px-5 pt-[120px] sm:px-10 sm:pt-[136px] lg:px-0 lg:pt-0">
             <div className="w-full max-w-[37rem]">
               <motion.h1
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, ease: EASE, delay: 0.04 }}
-                className="max-w-[140ch] text-[44px] font-medium leading-[0.98] tracking-[-0.035em] text-ink sm:text-[64px] lg:text-[56px]"
+                className="text-[44px] font-medium leading-[0.98] tracking-[-0.035em] text-ink sm:text-[64px] lg:text-[56px]"
               >
                 {headline} <span className="text-tang">{highlight}</span>
               </motion.h1>
@@ -47,7 +53,7 @@ export function Hero({
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, ease: EASE, delay: 0.08 }}
-                className="mt-6 max-w-[140ch] text-[17px] leading-[1.55] text-ink-2 sm:text-[19px]"
+                className="mt-6 text-[17px] leading-[1.55] text-ink-2 sm:text-[19px]"
               >
                 When someone asks about your business, you should have a link
                 you’re proud to send. We design and build websites where people
@@ -75,19 +81,9 @@ export function Hero({
           </div>
 
           {/* Desktop: two vertical carousels */}
-          <div className="marquee-pause relative hidden h-[720px] grid-cols-2 gap-4 overflow-hidden pr-6 lg:grid">
+          <div className="marquee-pause relative hidden h-full grid-cols-2 gap-4 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)] lg:grid">
             <Column kinds={SITE_ORDER_A} direction="up" />
             <Column kinds={SITE_ORDER_B} direction="down" />
-            {/* <Sticker
-              className="left-[-18px] top-[150px] rotate-[-6deg]"
-              label="Bookings"
-              value="2× in 8 weeks"
-            /> */}
-            {/* <Sticker
-              className="bottom-[120px] right-10 rotate-[5deg]"
-              label="PageSpeed"
-              value="98 / 100"
-            /> */}
           </div>
 
           {/* Mobile & tablet: two horizontal carousels */}
