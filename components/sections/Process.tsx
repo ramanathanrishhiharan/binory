@@ -82,7 +82,7 @@ const STEPS = [
     when: "Weeks 2–4",
     body: "We bring your brand into each page through colour, typography and imagery. You review the designs with us before we start building.",
     out: "every page, designed",
-    img: "/visual.png",
+    img: "/visuald123.png",
     bg: "bg-lilac",
   },
   {
@@ -90,7 +90,7 @@ const STEPS = [
     when: "Weeks 4–6",
     body: "Our in-house team builds and tests your website across desktop and mobile. You get to try it yourself before it goes live.",
     out: "a live, tested site",
-    img: "/developing.png",
+    img: "/developing2.png",
     bg: "bg-butter",
   },
 ];
