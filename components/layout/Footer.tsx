@@ -8,7 +8,7 @@ import Image from "next/image";
 export function Footer() {
   return (
     <footer className="px-3 pb-3 pt-14 sm:px-5 sm:pb-5 sm:pt-24">
-      <div className="mx-auto max-w-[1400px] overflow-hidden rounded-[1.5rem] bg-cloud px-5 pt-10 sm:rounded-[2rem] sm:px-10 sm:pt-14">
+      <div className="mx-auto max-w-[1400px] overflow-hidden rounded-[1.5rem] bg-[#f5f5f7] px-5 pt-10 sm:rounded-[2rem] sm:px-10 sm:pt-14">
         <div className="mx-auto max-w-[1100px]">
           {/* Link columns: 2-up on phones and tablets, 4-up on desktop */}
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
