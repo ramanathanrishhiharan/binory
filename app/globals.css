@@ -79,3 +79,35 @@ body {
   .marquee-up, .marquee-down, .marquee-left, .marquee-right, .bob { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+
+@keyframes wv-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-1.4cqw); }
+}
+@keyframes wv-rise {
+  from { opacity: 0; transform: translateY(3cqw); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes wv-cursor {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(-2.4cqw, -1.6cqw); }
+}
+@keyframes wv-shimmer {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.45; }
+}
+@keyframes wv-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.06); }
+}
+
+.wv-float   { animation: wv-float 4.5s ease-in-out infinite; }
+.wv-rise    { animation: wv-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.wv-cursor  { animation: wv-cursor 3.2s ease-in-out infinite; }
+.wv-shimmer { animation: wv-shimmer 2.6s ease-in-out infinite; }
+.wv-pulse   { animation: wv-pulse 2.2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wv-float, .wv-rise, .wv-cursor, .wv-shimmer, .wv-pulse { animation: none; }
+}

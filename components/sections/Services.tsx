@@ -6,7 +6,7 @@ import { ServiceTile } from '@/components/ui/ServiceTile'
 
 export function Services() {
   return (
-    <section id="services" className="bg-cloud px-5 py-12 sm:px-8 sm:py-16">
+    <section id="services" className="bg-[#f5f5f7] px-5 py-12 sm:px-8 sm:py-16">
       <div className="mx-auto max-w-[1100px]">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <h2 className="max-w-[30ch] text-[30px] font-medium leading-[1.08] tracking-[-0.03em] sm:text-[34px]">
