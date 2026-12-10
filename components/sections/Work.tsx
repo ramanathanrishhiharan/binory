@@ -1,33 +1,51 @@
 import { ButtonLink } from "@/components/ui/Button";
-import { WorkBlock } from "@/components/ui/WorkBlock";
-import { POINTS } from "@/lib/work";
+import { Slide, ROW_A, ROW_B, type SlideDef } from "@/components/ui/WorkSlides";
+import { WorkMarquee } from "@/components/ui/WorkMarquee";
+
+function Row({ slides, ...props }: { slides: SlideDef[]; duration: number; reverse?: boolean }) {
+  return (
+    <WorkMarquee {...props}>
+      {slides.map(({ id, page, site, url, Page }) => (
+        <Slide key={id} page={page} site={site} url={url}>
+          <Page />
+        </Slide>
+      ))}
+    </WorkMarquee>
+  );
+}
 
 export function Work({ ctaLabel }: { ctaLabel: string }) {
   return (
-    <section id="work" className="bg-[#f5f5f7] py-14 sm:py-24">
-      <div className="mx-auto max-w-[1100px] px-4 sm:px-8">
-        <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-start lg:gap-10 xl:grid-cols-[minmax(0,1fr)_30rem] xl:gap-12">
-          <h2 className="text-[30px] font-medium leading-[1.1] tracking-[-0.03em] sm:text-[40px] sm:leading-[1.08] lg:text-[38px] lg:leading-[1.05] xl:text-[36px]">
+    <section id="work" className="relative overflow-hidden bg-[#f5f5f7] py-12 sm:py-24">
+      {/* Soft background glow: blue from the left, a touch of orange from the right, fading into white at the top and bottom */}
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0 bg-sky [mask-image:radial-gradient(65%_85%_at_0%_75%,black,transparent_72%)]" />
+        <div className="absolute inset-0 bg-sky opacity-60 [mask-image:radial-gradient(40%_50%_at_15%_10%,black,transparent_70%)]" />
+        <div className="absolute inset-0 bg-tang opacity-30 [mask-image:radial-gradient(60%_75%_at_100%_75%,black,transparent_72%)]" />
+        <div className="absolute inset-x-0 top-0 h-[12%] bg-gradient-to-b from-white to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-[12%] bg-gradient-to-b from-transparent to-white" />
+      </div>
+
+      {/* Desktop: text on the left, the two sliding rows on the right · Mobile: text first, rows below */}
+      <div className="relative mx-auto max-w-[1400px] px-4 sm:px-8 lg:grid lg:grid-cols-[26rem_minmax(0,1fr)] lg:items-center lg:gap-12">
+        <div>
+          <h2 className="max-w-[26ch] text-[30px] font-medium leading-[1.1] tracking-[-0.03em] sm:text-[40px] sm:leading-[1.08] lg:max-w-none lg:text-[38px] lg:leading-[1.05] xl:text-[36px]">
             When someone visits your website, what will they learn about{" "}
             <span className="text-tang">you?</span>
           </h2>
-
-          <div>
-            <p className="text-[16px] leading-relaxed text-ink-2 sm:text-[17px]">
-              Here’s what a first-time visitor picks up from sites we’ve built, and
-              where on the page they learn it.
-            </p>
-            <ButtonLink href="#contact" size="md" arrow className="mt-5">
-              {ctaLabel}
-            </ButtonLink>
-          </div>
+          <p className="mt-4 max-w-[36rem] text-[16px] leading-relaxed text-ink-2 sm:text-[17px]">
+            Here’s what a first-time visitor picks up from sites we’ve built, and
+            where on the page they learn it.
+          </p>
+          <ButtonLink href="#contact" size="md" arrow className="mt-5">
+            {ctaLabel}
+          </ButtonLink>
         </div>
 
-        {/* One feature block per thing a visitor learns, alternating sides */}
-        <div className="mt-12 flex flex-col gap-14 sm:mt-16 sm:gap-20 lg:gap-24">
-          {POINTS.map((point, i) => (
-            <WorkBlock key={point.id} point={point} flip={i % 2 === 1} />
-          ))}
+        {/* Runs edge to edge on phones, and bleeds off the right edge of the screen on desktop */}
+        <div className="-mr-4 -ml-4 mt-8 flex min-w-0 flex-col gap-4 sm:-mr-8 sm:-ml-8 sm:mt-14 sm:gap-6 lg:mt-0 lg:ml-0 lg:mr-[calc(-1_*_max(2rem,_(100vw_-_1100px)_/_2_+_2rem))]">
+          <Row slides={ROW_A} duration={70} />
+          <Row slides={ROW_B} duration={80} reverse />
         </div>
       </div>
     </section>
