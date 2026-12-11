@@ -9,8 +9,9 @@ const SERVICES = [
     id: 'web',
     span: 'xl:col-span-7',
     layout: 'xl:grid xl:grid-cols-[minmax(0,1fr)_auto] xl:gap-x-4',
-    textX: 'xl:self-start xl:pr-0',
-    mockX: 'xl:pt-0 xl:pr-5',
+    // the text runs over the empty top part of the preview, so it can be wider without shrinking the preview
+    textX: 'xl:relative xl:z-10 xl:col-span-2 xl:col-start-1 xl:row-start-1 xl:max-w-[22rem] xl:self-start xl:pr-0',
+    mockX: 'xl:col-start-2 xl:row-start-1 xl:pt-0 xl:pr-5',
     box: 'h-[216px] w-[252px] xl:h-[300px] xl:w-[350px]',
     scale: 'scale-90 xl:scale-[1.25]',
     num: '01',
