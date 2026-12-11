@@ -89,7 +89,7 @@ export function Services() {
       <div className="mx-auto max-w-[1100px]">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="min-w-0">
-            <h2 className="mt-3 max-w-[30ch] text-[34px] font-medium leading-[1.12] tracking-[-0.03em] lg:text-[36px]">
+            <h2 className="max-w-[30ch] text-[34px] font-medium leading-[1.12] tracking-[-0.03em] lg:text-[36px]">
               What can we help you with?
             </h2>
           </div>

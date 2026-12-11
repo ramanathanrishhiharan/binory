@@ -6,28 +6,25 @@ import { StackSync } from "@/components/ui/StackSync";
 export function Process() {
   return (
     <section
-      id="process"
-      className="px-5 pb-[calc(3.5rem_+_var(--stack-off,0px))] pt-8 sm:px-8 sm:pb-[calc(6rem_+_var(--stack-off,0px))] sm:pt-[72px]"
-    >
+  id="process"
+  className="px-5 pb-[calc(3rem_+_var(--stack-off,0px))] pt-8 sm:px-8 sm:pb-[calc(4rem_+_var(--stack-off,0px))] sm:pt-12"
+>
       {/* flex column (not block) so the list's negative bottom margin really shortens this box */}
       <div className="mx-auto flex max-w-[1100px] flex-col">
         <StackSync />
 
         {/* Pinned header: stays under the nav on every screen size, and now scrolls away together with the cards */}
-        <div className="sticky top-[72px] z-0 flex h-[160px] shrink-0 flex-col justify-end gap-2 bg-paper pb-4 pt-4 md:h-[166px] md:gap-3 md:pb-6">
-          <h2 className="text-[26px] font-medium leading-[1.1] tracking-[-0.03em] sm:text-[34px] md:text-[34px] md:leading-[1.08]">
-            How we bring your website to life.
-          </h2>
-          <p className="max-w-[36rem] text-[16px] leading-snug text-ink-2 sm:text-[16px] sm:leading-relaxed">
-          
-          </p>
-        </div>
+        <div className="sticky top-[72px] z-0 flex h-[92px] shrink-0 flex-col bg-paper pb-4 pt-4 md:h-[80px] md:pb-6">
+  <h2 className="text-[26px] font-medium leading-[1.1] tracking-[-0.03em] sm:text-[34px] md:leading-[1.08]">
+    How we bring your website to life.
+  </h2>
+</div>
 
-        <ol className="mb-[calc(var(--stack-off,0px)_*_-1)] mt-2 flex flex-col gap-4">
+        <ol className="mb-[calc(var(--stack-off,0px)_*_-1)] mt-2 grid auto-rows-fr gap-4">
           {STEPS.map((s, i) => (
             <li
               key={s.title}
-              className={`sticky z-10 top-[calc(240px+var(--i))] md:top-[calc(246px+var(--i))] grid gap-4 rounded-[1.5rem] p-4 shadow-[0_-10px_30px_-20px_rgba(15,20,25,0.35)] sm:gap-5 sm:rounded-[1.75rem] sm:p-8 md:grid-cols-[1.25fr_1fr] md:items-center md:gap-10 ${s.bg}`}
+              className={`sticky z-10 top-[calc(172px+var(--i))] md:top-[calc(160px+var(--i))] grid content-start gap-4 rounded-[1.5rem] p-4 shadow-[0_-10px_30px_-20px_rgba(15,20,25,0.35)] sm:gap-5 sm:rounded-[1.75rem] sm:p-8 md:grid-cols-[1.25fr_1fr] md:content-center md:items-center md:gap-10 ${s.bg}`}
               style={{ "--i": `${i * 14}px` } as CSSProperties}
             >
               <div className="order-2 md:order-1">
