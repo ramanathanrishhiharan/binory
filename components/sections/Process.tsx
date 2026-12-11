@@ -19,8 +19,7 @@ export function Process() {
             How we bring your website to life.
           </h2>
           <p className="max-w-[36rem] text-[16px] leading-snug text-ink-2 sm:text-[16px] sm:leading-relaxed">
-            Four steps, about six weeks, one team. You see and sign off every
-            stage before we move to the next.
+          
           </p>
         </div>
 

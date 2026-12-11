@@ -34,8 +34,7 @@ export function Work({ ctaLabel }: { ctaLabel: string }) {
             <span className="text-tang">you?</span>
           </h2>
           <p className="mt-4 max-w-[36rem] text-[16px] leading-relaxed text-ink-2 sm:text-[17px]">
-            Here’s what a first-time visitor picks up from sites we’ve built, and
-            where on the page they learn it.
+            Show your customers what you do, how you work and what you’ve created. When they see how you can help, give them an easy way to get in touch.
           </p>
           <ButtonLink href="#contact" size="md" arrow className="mt-5">
             {ctaLabel}

@@ -26,7 +26,7 @@ export function StoreMockup() {
     <div className="relative h-[240px] w-[280px]" aria-hidden>
       {/* Storefront window, cropped by the card's bottom edge */}
       <div
-        className={`absolute top-5 right-2 bottom-[-12px] left-[76px] overflow-hidden rounded-t-xl border border-black/8 bg-white ${SHADOW_LG}`}
+        className={`absolute top-5 right-2 bottom-[-12px] left-[76px] overflow-hidden rounded-t-xl border xl:bottom-2 xl:rounded-xl border-black/8 bg-white ${SHADOW_LG}`}
       >
         <div className="flex items-center justify-between border-b border-black/6 px-3 py-2">
           <span className="text-[11px] font-semibold tracking-[-0.01em] text-[#2a211b]">Kandy Clay</span>
@@ -210,7 +210,7 @@ export function AutomationMockup() {
   return (
     <div className="relative h-[240px] w-[280px]" aria-hidden>
       {/* Customer question */}
-      <div className="absolute top-4 left-0 flex items-start gap-1.5">
+      <div className="absolute top-4 left-12 flex items-start gap-1.5">
         <Image
           src={IMG.portrait}
           alt=""

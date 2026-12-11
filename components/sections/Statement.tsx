@@ -12,11 +12,7 @@ export function Statement() {
           <span className="text-tang">Built</span> to look good. Engineered to{" "}
           <span className="text-tang">perform.</span>
         </h2>
-        <p className="mt-5 max-w-[36rem] text-left text-[17px] leading-relaxed text-ink-2 sm:mx-auto sm:text-center sm:text-[19px]">
-          Most websites are assembled. Ours are planned and built for the people
-          who will use them.
-        </p>
-
+       
         <div className="mt-12 grid gap-4 md:grid-cols-[0.9fr_1.1fr] md:gap-5 lg:mt-16">
           {/* Typical agency */}
           <article className="flex flex-col rounded-[1.75rem] bg-cloud p-6 sm:p-8">

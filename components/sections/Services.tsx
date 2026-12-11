@@ -11,13 +11,16 @@ const SERVICES = [
     layout: 'xl:grid xl:grid-cols-[minmax(0,1fr)_auto] xl:gap-x-4',
     // the text runs over the empty top part of the preview, so it can be wider without shrinking the preview
     textX: 'xl:relative xl:z-10 xl:col-span-2 xl:col-start-1 xl:row-start-1 xl:max-w-[22rem] xl:self-start xl:pr-0',
-    mockX: 'xl:col-start-2 xl:row-start-1 xl:pt-0 xl:pr-5',
+    mockX: 'xl:col-start-2 xl:row-start-1 xl:self-center xl:pt-0 xl:pr-5',
     box: 'h-[216px] w-[252px] xl:h-[300px] xl:w-[350px]',
     scale: 'scale-90 xl:scale-[1.25]',
     num: '01',
     href: '#contact', // point each card at its own page if you add one, e.g. '/services/web'
     title: 'Websites & E‑Commerce',
-    body: 'High-performance digital flagship sites that turn visitors into loyal customers.',
+    points: [
+      'Give customers a place to explore your services, see your work or shop online',
+      'We build company websites, landing pages and online stores',
+    ],
     tags: ['Custom E-commerce', 'Brand Sites', 'Interactive Portfolios'],
     tone: 'bg-[#eef6f1] border-[#c9e2d4] hover:border-[#2f7a55]/40',
     accent: 'text-[#2f7a55]',
@@ -27,14 +30,17 @@ const SERVICES = [
     id: 'software',
     span: 'xl:col-span-5',
     layout: 'xl:flex xl:flex-col',
-    textX: 'xl:self-stretch xl:pb-3',
+    textX: 'xl:self-stretch xl:pb-2',
     mockX: 'xl:self-center xl:justify-center xl:pt-0 xl:pr-0',
-    box: 'h-[216px] w-[252px]',
-    scale: 'scale-90',
+    box: 'h-[216px] w-[252px] xl:h-[196px] xl:w-[228px]',
+    scale: 'scale-90 xl:scale-[0.81]',
     num: '02',
     href: '#contact',
     title: 'Custom Software & Apps',
-    body: 'Tailored dashboards, portals, and internal tooling that scale your daily operations.',
+    points: [
+      'Tell us how your business works',
+      'We build dashboards, customer portals and apps that make everyday tasks easier for your team and your customers',
+    ],
     tags: ['Internal Portals', 'Interactive Dashboards', 'Mobile Apps'],
     tone: 'bg-[#eef3fb] border-[#c8d7ef] hover:border-[#3a62b0]/40',
     accent: 'text-[#3a62b0]',
@@ -44,14 +50,14 @@ const SERVICES = [
     id: 'care',
     span: 'xl:col-span-5',
     layout: 'xl:flex xl:flex-col',
-    textX: 'xl:self-stretch xl:pb-3',
+    textX: 'xl:self-stretch xl:pb-2',
     mockX: 'xl:self-center xl:justify-center xl:pt-0 xl:pr-0',
-    box: 'h-[216px] w-[252px]',
-    scale: 'scale-90',
+    box: 'h-[216px] w-[252px] xl:h-[196px] xl:w-[228px]',
+    scale: 'scale-90 xl:scale-[0.81]',
     num: '03',
     href: '#contact',
     title: 'Hosting & Website Care',
-    body: '24/7 uptime monitoring, fast security, and seamless optimization so you stay on.',
+    body: 'Once your website is live, our team can host it, keep it up to date and help when something needs fixing.',
     tags: ['99.98% SLA', 'Daily Backups', 'Tech Support'],
     tone: 'bg-[#fbf5ea] border-[#ecdcbf] hover:border-[#a26a1c]/40',
     accent: 'text-[#a26a1c]',
@@ -61,14 +67,15 @@ const SERVICES = [
     id: 'ai',
     span: 'xl:col-span-7',
     layout: 'xl:grid xl:grid-cols-[minmax(0,1fr)_auto] xl:gap-x-4',
-    textX: 'xl:self-start xl:pr-0',
-    mockX: 'xl:pt-0 xl:pr-5',
+    // same idea as card 01: the text spans both columns, stopping short of the chat preview's avatar (see left-12 in AutomationMockup)
+    textX: 'xl:relative xl:z-10 xl:col-span-2 xl:col-start-1 xl:row-start-1 xl:max-w-[19rem] xl:self-start xl:pr-0',
+    mockX: 'xl:col-start-2 xl:row-start-1 xl:self-center xl:pt-0 xl:pr-5',
     box: 'h-[216px] w-[252px] xl:h-[300px] xl:w-[350px]',
     scale: 'scale-90 xl:scale-[1.25]',
     num: '04',
     href: '#contact',
     title: 'AI & Automation',
-    body: 'Smart customer assistants and automated workflows that handle routine tasks.',
+    body: 'Give your team more time by automating routine tasks, from answering common customer questions to processing documents.',
     tags: ['AI Assistants', 'Automated Workflows', 'Integration'],
     tone: 'bg-[#fbf0f1] border-[#efd0d5] hover:border-[#b04a5a]/40',
     accent: 'text-[#b04a5a]',
@@ -105,11 +112,19 @@ export function Services() {
                 s.tone,
               )}
             >
-              <div className={cn('flex min-w-0 flex-col p-5 pb-0 sm:self-center sm:p-6', s.textX)}>
+              <div className={cn('flex min-w-0 flex-col p-5 pb-0 sm:self-center sm:p-5', s.textX)}>
                 <span className={cn('text-[13px] font-medium tabular-nums', s.accent)}>{s.num} /</span>
-                <h3 className="mt-3 text-[18px] font-semibold tracking-tight">{s.title}</h3>
-                <p className="mt-1.5 max-w-[30rem] text-[16px] leading-snug text-ink-2">{s.body}</p>
-                <ul className="flex flex-wrap gap-1.5 pt-4">
+                <h3 className="mt-2.5 text-[18px] font-semibold tracking-tight">{s.title}</h3>
+                {s.points ? (
+                  <ul className="mt-1.5 max-w-[30rem] space-y-1 text-[16px] leading-snug text-ink-2">
+                    {s.points.map((p) => (
+                      <li key={p}>{p}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="mt-1.5 max-w-[30rem] text-[16px] leading-snug text-ink-2">{s.body}</p>
+                )}
+                <ul className="flex flex-wrap gap-1.5 pt-3">
                   {s.tags.map((t) => (
                     <li
                       key={t}
@@ -122,7 +137,7 @@ export function Services() {
               </div>
 
               {/* The preview always sits flush with the card's bottom edge, so there's never a gap under it */}
-              <div className={cn('flex justify-center pt-4 sm:self-end sm:justify-end sm:pt-6 sm:pr-6', s.mockX)}>
+              <div className={cn('flex justify-center pt-4 sm:self-end sm:justify-end sm:pt-5 sm:pr-5', s.mockX)}>
                 <div className={cn('relative shrink-0', s.box)}>
                   <div className={cn('absolute top-0 left-0 origin-top-left', s.scale)}>
                     <Mockup />
