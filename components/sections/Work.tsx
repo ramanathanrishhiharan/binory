@@ -1,7 +1,7 @@
 import { ButtonLink } from "@/components/ui/Button";
 import { Slide, ROW_A, ROW_B, type SlideDef } from "@/components/ui/WorkSlides";
 import { WorkMarquee } from "@/components/ui/WorkMarquee";
-import { WorkSwipe } from "@/components/ui/WorkSwipe";
+import { WorkPhone } from "@/components/ui/WorkPhone";
 
 function Row({ slides, ...props }: { slides: SlideDef[]; duration: number; reverse?: boolean }) {
   return (
@@ -27,7 +27,7 @@ export function Work({ ctaLabel }: { ctaLabel: string }) {
         <div className="absolute inset-x-0 bottom-0 h-[12%] bg-gradient-to-b from-transparent to-white" />
       </div>
 
-      {/* Desktop: text left, sliding rows right · Phones and tablets: text first, swipeable previews below */}
+      {/* Desktop: text left, sliding rows right · Phones and tablets: text first, annotated phone below */}
       <div className="relative mx-auto max-w-[1400px] px-4 sm:px-8 lg:grid lg:grid-cols-[26rem_minmax(0,1fr)] lg:items-center lg:gap-12">
         <div>
           <h2 className="max-w-[26ch] text-[30px] font-medium leading-[1.1] tracking-[-0.03em] sm:text-[40px] sm:leading-[1.08] lg:max-w-none lg:text-[38px] lg:leading-[1.05] xl:text-[36px]">
@@ -42,7 +42,7 @@ export function Work({ ctaLabel }: { ctaLabel: string }) {
           </ButtonLink>
         </div>
 
-        <WorkSwipe className="mt-8 lg:hidden" />
+        <WorkPhone className="mt-10 lg:hidden" />
 
         {/* Desktop: two rows that bleed off the right edge of the screen */}
         <div className="hidden min-w-0 flex-col gap-6 lg:flex lg:mr-[calc(-1_*_max(2rem,_(100vw_-_1100px)_/_2_+_2rem))]">
